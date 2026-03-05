@@ -1,8 +1,10 @@
 package com.example.Coffee.Entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 
 @Entity
+@Table(name = "cart_item", uniqueConstraints = @UniqueConstraint(columnNames = { "cart_id", "product_id" }))
 public class CartItem {
 
     @Id
@@ -13,6 +15,7 @@ public class CartItem {
 
     @ManyToOne
     @JoinColumn(name = "cart_id")
+    @JsonIgnoreProperties("items")
     private Cart cart;
 
     @ManyToOne
@@ -27,6 +30,7 @@ public class CartItem {
     public int getQuantity() {
         return quantity;
     }
+
     public void setQuantity(int quantity) {
         this.quantity = quantity;
     }
@@ -34,6 +38,7 @@ public class CartItem {
     public Cart getCart() {
         return cart;
     }
+
     public void setCart(Cart cart) {
         this.cart = cart;
     }
@@ -41,6 +46,7 @@ public class CartItem {
     public Product getProduct() {
         return product;
     }
+
     public void setProduct(Product product) {
         this.product = product;
     }
